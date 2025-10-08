@@ -253,7 +253,7 @@ expo build:ios
 
 ## 📄 Licencia
 
-Este proyecto es de carácter educativo para la asignatura del Profesor Ricardo.
+Este proyecto es de carácter educativo para la asignatura del Profesor Wilfredo.
 
 ## 🆘 Soporte
 
@@ -264,12 +264,6 @@ Si tienes problemas con la configuración:
 3. Limpia la caché: `expo start -c`
 4. Reinstala node_modules: `rm -rf node_modules && npm install`
 5. Verifica la configuración de Firebase en `src/services/firebase.js`
-
-## 📸 Screenshots
-
-_(Agregar capturas de pantalla de la aplicación aquí)_
-
----
 
 **Fecha de inicio**: Octubre 2025  
 **Versión**: 1.0.0  
