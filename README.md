@@ -3,7 +3,7 @@
 Aplicación móvil desarrollada con **React Native** y **Expo** para el registro y control de gastos e ingresos personales.
 
 ## 🖌️ Boceto en Figma
-![Disponible Aquí](https://www.figma.com/design/quNvPXcUBuQQWPxm2nrTVU/Dise%C3%B1o-Remedial?node-id=7020-3430&t=fjjoWARV2v6hNraO-1)
+[Disponible Aquí](https://www.figma.com/design/quNvPXcUBuQQWPxm2nrTVU/Dise%C3%B1o-Remedial?node-id=7020-3430&t=fjjoWARV2v6hNraO-1)
 
 ## 📱 Características
 
