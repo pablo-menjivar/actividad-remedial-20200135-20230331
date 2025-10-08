@@ -1,61 +1,93 @@
-import React from 'react';
-import { TextInput, StyleSheet, Dimensions } from 'react-native';
+import { View, TextInput, Text, StyleSheet } from 'react-native';
+import { COLORS } from '../utils/colors';
+import { Ionicons } from '@expo/vector-icons';
 
-const { width } = Dimensions.get('window');
-
-/**
- * Componente de entrada de texto personalizado con estilo redondeado y color claro.
- * * @param {string} placeholder - El texto que se muestra antes de escribir.
- * @param {string} value - El valor actual del input (controlado).
- * @param {function} onChangeText - Función a llamar cuando el texto cambie.
- * @param {object} keyboardType - Tipo de teclado (ej: 'default', 'numeric').
- * @param {object} style - Estilos adicionales para sobrescribir o añadir al contenedor.
- */
-const CustomInput = ({ 
-  placeholder, 
-  value, 
-  onChangeText, 
+const CustomInput = ({
+  label,
+  value,
+  onChangeText,
+  placeholder,
   keyboardType = 'default',
-  style,
-  ...rest // Para pasar otras props de TextInput
+  multiline = false,
+  icon,
+  error,
+  ...props
 }) => {
   return (
-    <TextInput
-      style={[styles.input, style]}
-      placeholder={placeholder || "Escribe aquí..."}
-      value={value}
-      onChangeText={onChangeText}
-      keyboardType={keyboardType}
-      placeholderTextColor="#8FBD96" // Un color de texto claro que contraste con el fondo verde suave
-      {...rest}
-    />
+    <View style={styles.container}>
+      {label && <Text style={styles.label}>{label}</Text>}
+      
+      <View style={[styles.inputContainer, error && styles.inputError]}>
+        {icon && (
+          <Ionicons 
+            name={icon} 
+            size={20} 
+            color={COLORS.secondary} 
+            style={styles.icon} 
+          />
+        )}
+        
+        <TextInput
+          style={[styles.input, icon && styles.inputWithIcon, multiline && styles.multiline]}
+          value={value}
+          onChangeText={onChangeText}
+          placeholder={placeholder}
+          placeholderTextColor={COLORS.gray}
+          keyboardType={keyboardType}
+          multiline={multiline}
+          {...props}
+        />
+      </View>
+      
+      {error && <Text style={styles.errorText}>{error}</Text>}
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
+  container: {
+    marginBottom: 16,
+  },
+  label: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: COLORS.textPrimary,
+    marginBottom: 8,
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: COLORS.white,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: COLORS.lightGray,
+    paddingHorizontal: 12,
+  },
+  inputError: {
+    borderColor: COLORS.danger,
+  },
+  icon: {
+    marginRight: 8,
+  },
   input: {
-    // Físicamente muy redondeado
-    borderRadius: 15, 
-    // Altura fija y ancho responsivo
-    height: width * 0.14, 
-    width: '100%',
-    
-    // Color de fondo verde muy claro, similar a la imagen
-    backgroundColor: '#E6F8E9', 
-    
-    // Espaciado interno
-    paddingHorizontal: 15,
-    
-    // Fuente y color del texto
-    fontSize: width * 0.04,
-    color: '#333', // Texto principal oscuro
-    
-    // Sombra ligera (opcional, para iOS)
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 2, // Sombra para Android
+    flex: 1,
+    paddingVertical: 14,
+    fontSize: 16,
+    color: COLORS.textPrimary,
+  },
+  inputWithIcon: {
+    paddingLeft: 0,
+  },
+  multiline: {
+    minHeight: 80,
+    textAlignVertical: 'top',
+    paddingTop: 14,
+  },
+  errorText: {
+    color: COLORS.danger,
+    fontSize: 12,
+    marginTop: 4,
+    marginLeft: 4,
   },
 });
 

@@ -1,60 +1,91 @@
-import React from 'react';
-import { TouchableOpacity, Text, StyleSheet, Dimensions } from 'react-native';
+import { TouchableOpacity, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { COLORS } from '../utils/colors';
 
-const { width } = Dimensions.get('window');
+const CustomButton = ({ 
+  title, 
+  onPress, 
+  variant = 'primary', 
+  disabled = false,
+  loading = false,
+  style = {},
+  textStyle = {}
+}) => {
+  const getButtonStyle = () => {
+    if (disabled) {
+      return [styles.button, styles.buttonDisabled, style];
+    }
+    
+    switch (variant) {
+      case 'primary':
+        return [styles.button, styles.buttonPrimary, style];
+      case 'secondary':
+        return [styles.button, styles.buttonSecondary, style];
+      case 'danger':
+        return [styles.button, styles.buttonDanger, style];
+      case 'outline':
+        return [styles.button, styles.buttonOutline, style];
+      default:
+        return [styles.button, styles.buttonPrimary, style];
+    }
+  };
 
-/**
- * Componente de botón personalizado con esquinas muy redondeadas.
- * * @param {string} title - El texto que se muestra en el botón (ej: "Guardar", "Cancelar").
- * @param {string} color - El color de fondo del botón (ej: '#48E778' para guardar, '#FF5252' para cancelar).
- * @param {function} onPress - La función que se ejecuta al presionar el botón.
- * @param {object} style - Estilos adicionales para sobrescribir o añadir al contenedor del botón.
- * @param {object} textStyle - Estilos adicionales para sobrescribir o añadir al texto del botón.
- */
-const CustomButton = ({ title, color, onPress, style, textStyle }) => {
+  const getTextStyle = () => {
+    if (variant === 'outline') {
+      return [styles.buttonText, styles.buttonTextOutline, textStyle];
+    }
+    return [styles.buttonText, textStyle];
+  };
+
   return (
     <TouchableOpacity
-      style={[
-        styles.button, 
-        { backgroundColor: color || '#4CAF50' }, // Usa el color proporcionado o un verde por defecto
-        style
-      ]}
+      style={getButtonStyle()}
       onPress={onPress}
-      activeOpacity={0.8} // Reduce la opacidad ligeramente al tocar
+      disabled={disabled || loading}
+      activeOpacity={0.7}
     >
-      <Text style={[styles.buttonText, textStyle]}>{title}</Text>
+      {loading ? (
+        <ActivityIndicator color={COLORS.white} />
+      ) : (
+        <Text style={getTextStyle()}>{title}</Text>
+      )}
     </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
   button: {
-    // Físicamente muy redondeado (la mitad de la altura total)
-    borderRadius: 50, 
-    // Altura y ancho fijo basado en el ancho de la pantalla para ser responsivo
-    height: width * 0.12, 
-    minWidth: width * 0.35, 
-    
-    // Alineación del contenido (texto)
-    justifyContent: 'center',
+    paddingVertical: 14,
+    paddingHorizontal: 24,
+    borderRadius: 12,
     alignItems: 'center',
-    paddingHorizontal: 20,
-    marginHorizontal: 8, // Espacio entre botones
-    
-    // Sombra (le da un buen look 3D)
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 5,
-    elevation: 6, // Sombra para Android
+    justifyContent: 'center',
+    minWidth: 120,
+  },
+  buttonPrimary: {
+    backgroundColor: COLORS.secondary,
+  },
+  buttonSecondary: {
+    backgroundColor: COLORS.primary,
+  },
+  buttonDanger: {
+    backgroundColor: COLORS.danger,
+  },
+  buttonOutline: {
+    backgroundColor: 'transparent',
+    borderWidth: 2,
+    borderColor: COLORS.secondary,
+  },
+  buttonDisabled: {
+    backgroundColor: COLORS.gray,
+    opacity: 0.6,
   },
   buttonText: {
-    color: 'white', // Texto blanco por defecto
-    fontSize: width * 0.045,
-    fontWeight: 'bold',
-    // Usamos el color de fondo de tu app (verde #48E778) pero con mejor contraste
-    // para los botones de la imagen (un color oscuro para el texto)
-    color: '#333333', 
+    color: COLORS.white,
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  buttonTextOutline: {
+    color: COLORS.secondary,
   },
 });
 
